@@ -64,11 +64,26 @@ my_remove_modifier = {
 my_set_country_type = {
 	if = {
 		limit = {
-			not = {
+			NOT = {
 				is_country_type = $my_country_type$
 			}
 		}
 		set_country_type = $my_country_type$
+	}
+}
+
+# 设置国家类型（认可）
+my_set_country_type_recognized_effect = {
+	if = {
+		limit = {
+			NOT = {
+				is_country_type = recognized
+				is_subject_type = subject_type_dominion
+				is_subject_type = subject_type_colony
+				is_subject_type = subject_type_chartered_company
+			}
+		}
+		set_country_type = recognized
 	}
 }
 
@@ -374,6 +389,29 @@ my_change_subject_type_effect = {
 		$c_tag$ = {
 			change_subject_type = $st_value$
 			add_treasury = 0
+		}
+	}
+}
+
+# 修改附庸类型（殖民地）
+my_change_subject_type_colonial_effect = {
+	if = {
+		limit = {
+			exists = $c_tag$
+			$c_tag$ = {
+				is_subject = yes
+				top_overlord = {
+					is_player = yes
+				}
+				NOT = {
+					is_subject_type = subject_type_colony
+				}
+			}
+		}
+		$c_tag$ = {
+			my_set_country_type = { my_country_type = colonial }
+			change_subject_type = subject_type_colony
+			# add_treasury = 0
 		}
 	}
 }

@@ -11,6 +11,30 @@ my_cheat.1 = {
 		video = "europenorthamerica_springtime_of_nations"
 	}
 
+	option = { # 强制补贴
+		name = 强制_补贴
+		if = {
+			limit = {
+				has_global_variable = my_set_subsidized_variable
+			}
+			remove_global_variable = my_set_subsidized_variable
+		}
+		else = {
+			set_global_variable = {
+				name = my_set_subsidized_variable
+				value = 1
+			}
+		}
+		trigger_event = {
+			id = my_cheat.1
+			days = 0
+			popup = yes
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+
 	option = { # 通用 修正
 		name = 通用_修正
 		if = {
@@ -231,11 +255,11 @@ my_cheat.1 = {
 
 	option = { # 转成 殖民领
 		name = 转成_殖民领
-		my_change_subject_type_effect = { c_tag = c:DEI st_value = subject_type_colony } # 东印度		殖民领
-		my_change_subject_type_effect = { c_tag = c:BIC st_value = subject_type_colony } # 印度			殖民领
-		my_change_subject_type_effect = { c_tag = c:SAF st_value = subject_type_colony } # 南非			殖民领
-		my_change_subject_type_effect = { c_tag = c:ONT st_value = subject_type_colony } # 安大略		殖民领
-		my_change_subject_type_effect = { c_tag = c:NSW st_value = subject_type_colony } # 新南威尔士	殖民领
+		my_change_subject_type_colonial_effect = { c_tag = c:DEI } # 东印度		殖民领
+		my_change_subject_type_colonial_effect = { c_tag = c:BIC } # 印度		殖民领
+		my_change_subject_type_colonial_effect = { c_tag = c:SAF } # 南非		殖民领
+		my_change_subject_type_colonial_effect = { c_tag = c:ONT } # 安大略		殖民领
+		my_change_subject_type_colonial_effect = { c_tag = c:NSW } # 新南威尔士	殖民领
 		trigger_event = {
 			id = my_cheat.1
 			days = 0
@@ -250,9 +274,22 @@ my_cheat.1 = {
 		name = 认可_附庸
 		# every_subject_of_subject 直接附庸 + 间接附庸
 		every_direct_subject = { # 直接附庸
-			my_set_country_type = {
-				my_country_type = recognized
-			}
+			my_set_country_type_recognized_effect = { }
+		}
+		trigger_event = {
+			id = my_cheat.1
+			days = 0
+			popup = yes
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	option = { # 认可 国家
+		name = 认可_国家
+		every_country = {
+			my_set_country_type_recognized_effect = { }
 		}
 		trigger_event = {
 			id = my_cheat.1
@@ -398,11 +435,12 @@ my_cheat.1 = {
 		my_annex_owner_effect = { sr_value = sr:region_russia				c_tag = c:RUS	open_annex = 1	open_owner_1 = 0	open_owner_2 = 1 } # 俄罗斯		俄罗斯
 		# 波兰
 		my_release_effect     = { c_tag = POL		o_tag = c:RUS			s_value = s:STATE_GREATER_POLAND  } # 波兰			俄罗斯		华沙
+		my_annex_effect       = { annex_tag = c:POL							be_annex_tag = c:KRA              } # 波兰			克拉科夫
+		my_annex_owner_effect = { sr_value = sr:region_eastern_europe		c_tag = c:POL	open_annex = 0	open_owner_1 = 0	open_owner_2 = 3 } # 东欧		波兰
 		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_BREST           } # 波兰			格罗德诺（布列斯特）
 		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_MINSK           } # 波兰			明斯克
 		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_LESSER_POLAND   } # 波兰		  	卢布林
 		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_MAZOVIA         } # 波兰		  	普沃茨克（马佐夫舍）
-		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_WEST_GALICIA    } # 波兰			西加利钦（西加利西亚）
 		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_EAST_GALICIA    } # 波兰			东加利钦（东加利西亚）
 		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_KIEV            } # 波兰			基辅
 		my_owner_effect       = { c_tag = c:POL	                            s_value = s:STATE_VOLHYNIA        } # 波兰			沃里尼亚（沃伦）
@@ -412,6 +450,7 @@ my_cheat.1 = {
 			my_owner_effect   = { c_tag = c:POL	                            s_value = s:STATE_EAST_PRUSSIA    } # 波兰			东普鲁士
 			my_owner_effect   = { c_tag = c:POL	                            s_value = s:STATE_POSEN           } # 波兰		 	波森（波兹南）
 		}
+		# my_owner_effect     = { c_tag = c:POL	                            s_value = s:STATE_WEST_GALICIA    } # 波兰			西加利钦（西加利西亚）
 		# my_owner_effect     = { c_tag = c:POL	                            s_value = s:STATE_VITEBSK         } # 波兰			维捷布斯克
 		# my_owner_effect     = { c_tag = c:POL	                            s_value = s:STATE_MOGILEV         } # 波兰			莫吉廖夫
 		# my_owner_effect     = { c_tag = c:POL	                            s_value = s:STATE_CHERNIHIV       } # 波兰			切尔尼戈夫
